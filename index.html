@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cloud Detection Radar</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="https://polyfill.io/v3/polyfill.min.js?features=es6"></script>
+    <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Cloud Detector</h1>
+            <p>Análise de Nebulosidade via Traço de Matrizes</p>
+        </header>
+
+        <main class="app-grid">
+            <section class="card">
+                <h2>Entrada do Satélite</h2>
+                <div class="upload-area">
+                    <canvas id="mainCanvas" width="300" height="300"></canvas>
+                    <input type="file" id="fileInput" accept="image/*" hidden>
+                    <label for="fileInput" class="btn-primary">Carregar Captura</label>
+                </div>
+            </section>
+
+            <section class="card">
+                <div class="analysis-box">
+                    <p>Matriz de Intensidade (64x64):</p>
+                    <canvas id="previewCanvas"></canvas>
+                    
+                    <div id="results" class="hidden">
+                        <div class="result-badge">
+                            Padrão: <span id="shapeName">Nuvem</span>
+                        </div>
+                        <div class="progress-container">
+                            <p>Similaridade Matemática: <span id="confidence">0%</span></p>
+                            <div class="progress-bar"><div id="bar"></div></div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+    <canvas id="processCanvas" width="64" height="64" style="display:none;"></canvas>
+    <script src="script.js"></script>
+</body>
+</html>
